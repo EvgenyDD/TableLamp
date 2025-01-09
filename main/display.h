@@ -1,0 +1,53 @@
+#ifndef DISPLAY_H__
+#define DISPLAY_H__
+
+#include <stdint.h>
+
+#define DIG_PWM_QUANT 50
+
+typedef enum
+{
+	SEG_G2 = 0,
+	SEG_F2,
+	SEG_E2,
+	SEG_D2,
+	SEG_C2,
+	SEG_B2,
+	SEG_A2,
+	SEG_G1,
+	SEG_F1,
+	SEG_E1,
+	SEG_D1,
+	SEG_C1,
+	SEG_B1,
+	SEG_A1,
+	SEG_1,
+	SEG_PERC,
+	SEG_ZIP_WHT,
+	SEG_ZIP_RED,
+	SEG_DROP_WHT,
+	SEG_DROP_RED,
+	SEG_DROP_GRN,
+	SEG_CNT
+} SEG_t;
+
+#define D_DIG 0x7F	 // 0b000000000000001111111
+#define D_DIG_0 0x7E // 0b000000000000001111110
+#define D_DIG_1 0x30 // 0b000000000000000110000
+#define D_DIG_2 0x6D // 0b000000000000001101101
+#define D_DIG_3 0x79 // 0b000000000000001111001
+#define D_DIG_4 0x33 // 0b000000000000000110011
+#define D_DIG_5 0x5B // 0b000000000000001011011
+#define D_DIG_6 0x5F // 0b000000000000001011111
+#define D_DIG_7 0x70 // 0b000000000000001110000
+#define D_DIG_8 0x7F // 0b000000000000001111111
+#define D_DIG_9 0x7B // 0b000000000000001111011
+
+#define D_DIG_BR_L 0x4E // 0b000000000000001001110
+#define D_DIG_BR_R 0x78 // 0b000000000000001111000
+
+void display_init(void);
+void display_set_level(SEG_t seg, uint8_t value);
+void display_set_level_mask(uint32_t mask_on, uint32_t mask_off, uint8_t value);
+
+#endif // DISPLAY_H__

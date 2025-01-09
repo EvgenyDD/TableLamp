@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>OTA Update</title>
+    <meta charset="utf-8">
+    <script src="index.js"></script>
+</head>
+
+<body>
+    <button style="background-color: #1100ff52" onclick="pwr_add(-1)">-0.1%</button>
+    <button style="background-color: #1100ff73" onclick="pwr_add(-10)">-1%</button>
+    <button style="background-color: #1100ff98" onclick="pwr_add(-100)">-10%</button>
+    <button style="background-color: #ff0000b8" onclick="pwr_add(100)">+10%</button>
+    <button style="background-color: #ff000081" onclick="pwr_add(10)">+1%</button>
+    <button style="background-color: #ff00005f" onclick="pwr_add(1)">+0.1%</button>
+    <br>
+    <label>Power:</label>
+    <label id="rtd_pwr_perc"></label>
+    <label id="rtd_pwr"></label>
+    <br>
+    <label>Touch:</label>
+    <label id="rtd_tp0"></label>
+    <label id="rtd_tp1"></label>
+    <label id="rtd_tp2"></label>
+    <br>
+    <label>Button:</label>
+    <label id="rtd_btn"></label>
+    <label id="rtd_btn_tp0"></label>
+    <label id="rtd_btn_tp1"></label>
+    <label id="rtd_btn_tp2"></label>
+    <br>
+    <div style="margin-left:20px;">
+        <label for="otafile">Firmware File:</label>
+        <input type="file" id="otafile" name="otafile" accept=".bin" />
+        <button id="upload" type="button" onclick="startUpload()">Upload</button>
+        <label id="status" for="upload"></label>
+    </div>
+    <br>
+    <div id="messageLog" style="height: 90vh; overflow:scroll; color:black;"></div>
+</body>
+
+</html>
