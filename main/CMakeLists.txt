@@ -1,4 +1,4 @@
-set(include_dirs . web)
+set(include_dirs . console web)
 
 set(srcs 
     "main.c"
@@ -6,6 +6,11 @@ set(srcs
     "display.c"
     "pwr.c"
     "ui.c"
+    "console_cb.c"
+    "console/console.c"
+    "console/console_cb_utils.c"
+    "web/dns_server.c"
+    "web/time_wrapper.c"
     "web/web_common.c"
     "web/ws.c"
     "web/wifi.c")

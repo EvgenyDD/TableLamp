@@ -1,3 +1,4 @@
+#include "console.h"
 #include "display.h"
 #include "esp_chip_info.h"
 #include "esp_flash.h"
@@ -14,19 +15,7 @@ uint32_t restart_timer = 0;
 
 void app_main(void)
 {
-	ESP_LOGI("", "Running on core: %d\n", xPortGetCoreID());
-	ESP_LOGI("HEAP", "Free heap: %d", xPortGetFreeHeapSize());
-
-	esp_chip_info_t chip_info;
-	esp_chip_info(&chip_info);
-	printf("This is %s chip with %d CPU core(s), WiFi%s%s, ", CONFIG_IDF_TARGET, chip_info.cores, (chip_info.features & CHIP_FEATURE_BT) ? "/BT" : "",
-		   (chip_info.features & CHIP_FEATURE_BLE) ? "/BLE" : "");
-	printf("silicon revision %d, ", chip_info.revision);
-	uint32_t size_flash_chip;
-	esp_flash_get_size(NULL, &size_flash_chip);
-	printf("%ldMB %s flash\n", size_flash_chip / (1024 * 1024), (chip_info.features & CHIP_FEATURE_EMB_FLASH) ? "embedded" : "external");
-	printf("Minimum free heap size: %ld bytes\n", esp_get_minimum_free_heap_size());
-
+	console_init();
 	web_common_init();
 	wifi_init();
 	ws_init();
@@ -49,7 +38,6 @@ void app_main(void)
 	display_set_level_mask(0, 0xFFFFFFFF, 0);
 
 	prev_systick = esp_log_timestamp();
-	esp_ota_mark_app_valid_cancel_rollback();
 
 	while(1)
 	{
@@ -65,6 +53,8 @@ void app_main(void)
 			if(restart_timer <= diff_ms) esp_restart();
 			restart_timer -= diff_ms;
 		}
+
+		wifi_poll(diff_ms);
 
 		vTaskDelay(1);
 	}
